@@ -1,0 +1,37 @@
+/* Define the font stack. */
+:root {
+  --gemini-font-stack: "Vazirmatn", "Google Sans", "Roboto", sans-serif;
+  --code-font-stack: "Roboto Mono", "Consolas", monospace;
+}
+
+body {
+  font-family: var(--gemini-font-stack) !important;
+}
+
+/* 
+   Apply to common text elements. 
+   We include 'span' but exclude common icon patterns to prevent breaking UI icons.
+*/
+p, h1, h2, h3, h4, h5, h6, li, a, button, input, textarea, blockquote, 
+span:not([class*="icon"]):not([class*="symbol"]):not([class*="material"]) {
+  font-family: var(--gemini-font-stack) !important;
+}
+
+/* Target contenteditable divs (input area) */
+div[contenteditable="true"], div[role="textbox"] {
+  font-family: var(--gemini-font-stack) !important;
+}
+
+/* Restore monospace for code blocks */
+pre, code, .code-block, [class*="code"] {
+  font-family: var(--code-font-stack) !important;
+}
+
+/* 
+  Explicitly protect known icon classes just in case. 
+  We set font-family to 'Material Symbols Outlined' or 'Material Icons' if we knew exactly, 
+  but 'inherit' might work if the specific icon CSS is loaded later or has higher specificity.
+  However, since we use !important, we must use !important to revert.
+  The problem is we don't know the correct font name for every icon set (Google uses multiple).
+  So relying on specific :not() above is safer.
+*/
