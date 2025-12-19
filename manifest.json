@@ -3,6 +3,12 @@
   "name": "Gemini Vazirmatn Font Fix",
   "version": "1.0",
   "description": "Sets Vazirmatn font for Persian text on Gemini while keeping the English font.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "gemini-vazirmatn-font-fix@extension",
+      "strict_min_version": "109.0"
+    }
+  },
   "permissions": [],
   "host_permissions": [
     "https://gemini.google.com/*",
