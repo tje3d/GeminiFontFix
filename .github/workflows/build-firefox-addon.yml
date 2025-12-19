@@ -1,0 +1,41 @@
+name: Build Browser Extensions
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create extension packages
+        run: |
+          mkdir -p build
+          # Firefox addon (.xpi)
+          zip -r build/gemini-vazirmatn-font-fix.xpi manifest.json content.js content.css README.md
+          # Chrome extension (.zip)
+          zip -r build/gemini-vazirmatn-font-fix-chrome.zip manifest.json content.js content.css README.md
+
+      - name: Upload Firefox addon artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-addon
+          path: build/gemini-vazirmatn-font-fix.xpi
+          retention-days: 30
+
+      - name: Upload Chrome extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension
+          path: build/gemini-vazirmatn-font-fix-chrome.zip
+          retention-days: 30
